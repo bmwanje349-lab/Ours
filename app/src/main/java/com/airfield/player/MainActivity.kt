@@ -650,7 +650,7 @@ private fun SpacePanel(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("AIRFIELD 2", color = Blue, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                Text("AIRFIELD 3", color = Blue, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
                 Text("Adaptive spatial field", color = White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
             Column(horizontalAlignment = Alignment.End) {
@@ -845,7 +845,7 @@ private fun NowPlayingSheet(
             }
         }
         Spacer(Modifier.height(14.dp))
-        Text("AIRFIELD 2 • SPACE ${AirfieldControl.spacePercent.toInt()}%", color = SoftText, fontSize = 10.sp, letterSpacing = 1.sp)
+        Text("AIRFIELD 3 • SPACE ${AirfieldControl.spacePercent.toInt()}%", color = SoftText, fontSize = 10.sp, letterSpacing = 1.sp)
     }
 }
 
