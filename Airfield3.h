@@ -2,7 +2,7 @@
 //  AURALIS AIRFIELD 3
 //  Header-only C++17.  Reuses the shared DSP primitives in AirfieldDSP.h.
 //
-//  Changes compared with Airfield 2
+//  Engine characteristics
 //
 //   1. SHAPED WIDTH PROFILE.  The diffusion pair is no longer designed for a
 //      flat |Delta|^2.  It is optimised for a target that rises smoothly with
@@ -26,7 +26,7 @@
 //  Revision: real Side now follows the Auralis Stereo Widener law
 //      p = SPACE/100,  G_S = 1 + 2p   (1x .. 3x),  Mid never modified
 //  applied as a high shelf.  A shelf is never below unity, whereas the former
-//  "S + 2p*HP2(S)" cancelled part of the Side around 1.5 - 5 kHz.
+//  previously cancelled part of the Side around 1.5 - 5 kHz.
 //
 //  Signal flow:
 //      M=(L+R)/2, S=(L-R)/2
