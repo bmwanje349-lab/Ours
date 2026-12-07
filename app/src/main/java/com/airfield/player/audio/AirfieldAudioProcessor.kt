@@ -44,6 +44,8 @@ internal class AirfieldAudioProcessor : BaseAudioProcessor() {
             engineHandle = AirfieldNative.nativeCreate(sampleRate)
             if (engineHandle != 0L) {
                 AirfieldNative.nativeSetSpace(engineHandle, AirfieldControl.spacePercent.toDouble())
+                // Start at the chosen SPACE instead of ramping from 0 after every seek.
+                AirfieldNative.nativeReset(engineHandle)
             }
         }
     }
