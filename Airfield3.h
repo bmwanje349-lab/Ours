@@ -1,6 +1,6 @@
 // ============================================================================
 //  AURALIS AIRFIELD 3
-//  Header-only C++17.  Reuses the DSP primitives in Airfield2.h.
+//  Header-only C++17.  Reuses the shared DSP primitives in AirfieldDSP.h.
 //
 //  Changes compared with Airfield 2
 //

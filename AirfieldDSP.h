@@ -95,3 +95,5 @@ inline double onePoleAlpha(double seconds, double fs) noexcept {
 }
 
 }  // namespace detail
+
+}  // namespace auralis
