@@ -12,6 +12,7 @@ import java.nio.ByteBuffer
  * Non-stereo PCM is passed through unchanged, so mono and multichannel files
  * remain playable instead of being rejected by the stereo-only effect.
  */
+@androidx.media3.common.util.UnstableApi
 internal class AirfieldAudioProcessor : BaseAudioProcessor() {
     private var pendingSampleRate = 0
     private var pendingChannels = 0
@@ -78,6 +79,7 @@ internal class AirfieldAudioProcessor : BaseAudioProcessor() {
                     encoding
                 )
                 inputBuffer.position(inputBuffer.limit())
+                output.position(byteCount)
             }
         }
 
