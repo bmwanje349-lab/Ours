@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -49,6 +50,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Divider
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -266,6 +268,7 @@ private fun startQueue(player: MediaController?, queue: List<Track>, selected: T
     player.play()
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AirfieldHome(controller: MediaController?) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -534,8 +537,8 @@ private fun AirfieldHome(controller: MediaController?) {
 
         if (controller?.currentMediaItem != null) {
             MiniPlayer(
-                title = currentTrack?.title ?: controller.currentMediaMetadata.title?.toString().orEmpty(),
-                artist = currentTrack?.artist ?: controller.currentMediaMetadata.artist?.toString().orEmpty(),
+                title = currentTrack?.title ?: controller.mediaMetadata.title?.toString().orEmpty(),
+                artist = currentTrack?.artist ?: controller.mediaMetadata.artist?.toString().orEmpty(),
                 artwork = currentTrack?.artworkUri,
                 isPlaying = isPlaying,
                 progress = if (currentDuration > 0) (currentPosition.toFloat() / currentDuration).coerceIn(0f, 1f) else 0f,
@@ -557,8 +560,8 @@ private fun AirfieldHome(controller: MediaController?) {
             contentColor = White
         ) {
             NowPlayingSheet(
-                title = currentTrack?.title ?: controller.currentMediaMetadata.title?.toString().orEmpty(),
-                artist = currentTrack?.artist ?: controller.currentMediaMetadata.artist?.toString().orEmpty(),
+                title = currentTrack?.title ?: controller.mediaMetadata.title?.toString().orEmpty(),
+                artist = currentTrack?.artist ?: controller.mediaMetadata.artist?.toString().orEmpty(),
                 artwork = currentTrack?.artworkUri,
                 controller = controller,
                 isPlaying = isPlaying,
