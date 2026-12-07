@@ -6,9 +6,9 @@ import androidx.media3.common.audio.BaseAudioProcessor
 import java.nio.ByteBuffer
 
 /**
- * Media3 PCM bridge for the repository's Airfield2 C++ engine.
+ * Media3 PCM bridge for the repository's Airfield3 C++ engine.
  *
- * Stereo PCM16 and float PCM are processed by the exact Airfield2 header.
+ * Stereo PCM16 and float PCM are processed by the exact Airfield3 header.
  * Non-stereo PCM is passed through unchanged, so mono and multichannel files
  * remain playable instead of being rejected by the stereo-only effect.
  */

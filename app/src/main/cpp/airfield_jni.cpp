@@ -3,18 +3,18 @@
 #include <cmath>
 #include <cstdint>
 #include <new>
-#include "Airfield2.h"
+#include "Airfield3.h"
 
 namespace {
-auralis::Airfield2* engineFrom(jlong handle) noexcept {
-    return reinterpret_cast<auralis::Airfield2*>(static_cast<std::uintptr_t>(handle));
+auralis::Airfield3* engineFrom(jlong handle) noexcept {
+    return reinterpret_cast<auralis::Airfield3*>(static_cast<std::uintptr_t>(handle));
 }
 }
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_com_airfield_player_audio_AirfieldNative_nativeCreate(
     JNIEnv*, jobject, jint sampleRate) {
-    auto* engine = new (std::nothrow) auralis::Airfield2(
+    auto* engine = new (std::nothrow) auralis::Airfield3(
         static_cast<double>(sampleRate > 0 ? sampleRate : 48000));
     return static_cast<jlong>(reinterpret_cast<std::uintptr_t>(engine));
 }
